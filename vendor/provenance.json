@@ -1,0 +1,15 @@
+{
+  "source_repository": "https://github.com/merkr-software/CadencR",
+  "source_revision": "7bcb090b2",
+  "status": "Unpublished SDK snapshots; explicitly approved for local plugin development",
+  "archives": [
+    {
+      "path": "vendor/archives/cadencr-tab-backend-0.1.1.crate",
+      "sha256": "23024cf5d3091b0c91d04f382c0310d889d2cb8022fa76942ce1cc4afd1f1ad2"
+    },
+    {
+      "path": "vendor/archives/cadencr-tab-sdk-0.1.3.tgz",
+      "sha256": "82dae6008b728d17f4e52d0cc3dd3a0d967cb6210327aa35f51f232247e74fd2"
+    }
+  ]
+}

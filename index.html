@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neovim</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="terminal" aria-label="Neovim editor"></div>
+      <div id="notice" role="status">
+        <span id="message">Connecting to CadencR…</span>
+        <button id="restart" type="button" hidden>Restart Neovim</button>
+      </div>
+      <div id="activity" role="status" hidden>Sending input…</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

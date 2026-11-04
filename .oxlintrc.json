@@ -1,0 +1,12 @@
+{
+  "plugins": ["typescript"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "no-empty": "error",
+    "max-lines": ["error", { "max": 400, "skipBlankLines": true, "skipComments": true }],
+    "max-lines-per-function": ["error", { "max": 100, "skipBlankLines": true, "skipComments": true }]
+  },
+  "overrides": [
+    { "files": ["**/*.test.ts", "**/*.test.mjs"], "rules": { "max-lines": "off", "max-lines-per-function": "off" } }
+  ]
+}

@@ -1,0 +1,50 @@
+name: Build and test native plugin archives
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: darwin-aarch64
+            target: aarch64-apple-darwin
+            runner: macos-14
+          - platform: darwin-x86_64
+            target: x86_64-apple-darwin
+            runner: macos-15-intel
+          - platform: linux-x86_64
+            target: x86_64-unknown-linux-gnu
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.19.0
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: stable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ts-check && pnpm format:check && pnpm lint
+      - run: pnpm rust -- build && pnpm test && pnpm rust -- test
+      - run: pnpm exec vite build
+      - run: pnpm rust -- build --release --target ${{ matrix.target }}
+      - run: pnpm package ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neovim-${{ matrix.platform }}
+          path: |
+            build/*.tar.gz
+            build/*.sha256

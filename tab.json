@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "tab",
+  "id": "neovim",
+  "name": "Neovim",
+  "version": "0.1.0",
+  "description": "Edit with your installed Neovim and your own configuration.",
+  "icon": "icon.svg",
+  "api_version": 1,
+  "entry": "dist/index.html",
+  "tab": { "label": "Neovim" },
+  "permissions": [],
+  "contributes": {
+    "editor": { "label": "Neovim", "open_method": "editor.open" }
+  },
+  "backend": {
+    "protocol": 2,
+    "reasoning": "Runs your installed Neovim in a PTY, using your configuration, to read and edit files in this conversation.",
+    "binary": {
+      "darwin-aarch64": "bin/darwin-aarch64/cadencr-neovim-backend",
+      "darwin-x86_64": "bin/darwin-x86_64/cadencr-neovim-backend",
+      "linux-x86_64": "bin/linux-x86_64/cadencr-neovim-backend"
+    }
+  }
+}
