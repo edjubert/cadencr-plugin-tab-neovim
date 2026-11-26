@@ -95,6 +95,20 @@ class BackendTest(unittest.TestCase):
         self.assertEqual(state["cursor"], [2, 2])
         self.assertFalse((Path(self.worktree.name) / "unwanted").exists())
 
+    def test_open_with_optional_position_acknowledged_by_real_neovim(self):
+        path = Path(self.worktree.name) / "README.md"
+        path.write_text("alpha\nbravo\ncharlie\n", encoding="utf-8")
+        self.host.attach()
+
+        self.host.call("editor.open", {"path": path.name})
+        self.assertEqual(self.host.call("editor.inspect")["path"], str(path.resolve()))
+
+        self.host.call("editor.open", {"path": path.name, "line": 2})
+        self.assertEqual(self.host.call("editor.inspect")["cursor"], [2, 0])
+
+        self.host.call("editor.open", {"path": path.name, "column": 4})
+        self.assertEqual(self.host.call("editor.inspect")["cursor"], [2, 3])
+
     def test_one_process_and_only_focused_surface_resizes(self):
         first = self.host.attach()
         second = self.host.attach("tab-two", False)

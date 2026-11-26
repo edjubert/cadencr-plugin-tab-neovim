@@ -72,10 +72,11 @@ return true
         "nvim_exec_lua",
         vec![
             code.into(),
+            // Msgpack nil arrives in Lua as truthy vim.NIL.
             Value::Array(vec![
                 path.into(),
-                params.line.map_or(Value::Nil, Value::from),
-                params.column.map_or(Value::Nil, Value::from),
+                params.line.map_or(Value::Boolean(false), Value::from),
+                params.column.map_or(Value::Boolean(false), Value::from),
             ]),
         ],
     )?;
